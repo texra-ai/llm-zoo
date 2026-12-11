@@ -9,7 +9,7 @@ import {
 /**
  * Default capabilities for MiniMax models.
  * MiniMax M-series models support function calling, auto prompt caching,
- * and reasoning via interleaved thinking. They do not support vision.
+ * and reasoning via interleaved thinking. Multimodal entries enable vision.
  */
 const MINIMAX_DEFAULT_CAPABILITIES: ModelCapabilities = {
   ...DEFAULT_MODEL_CAPABILITIES,
@@ -24,9 +24,44 @@ const MINIMAX_DEFAULT_CAPABILITIES: ModelCapabilities = {
 
 /**
  * MiniMax model configurations.
- * Includes the M-series models: M3.1-Flash, M3, M2.7 (and M2.7-highspeed), M2.5, M2.1, M2, M1, and MiniMax-01.
+ * Includes M4, M3.1 Flash, M3, and earlier MiniMax models.
  */
 export const MINIMAX_MODELS: readonly ModelEntry[] = [
+  {
+    label: 'MiniMax M4',
+    id: 'MiniMax-M4',
+    shortName: 'MiniMax-M4',
+    openrouterFullName: 'minimax/minimax-m4',
+    provider: ModelProvider.MINIMAX,
+    // max_completion_tokens maximum 262144 (recommended 131072).
+    maxOutputTokens: 262144,
+    contextWindow: 1000000,
+    // https://platform.minimax.io/docs/pricing/overview
+    inputPrice: 0.8,
+    outputPrice: 3.1,
+    capabilities: {
+      ...MINIMAX_DEFAULT_CAPABILITIES,
+      supportsVision: true,
+      // Cache read $0.05 / 1M vs $0.80 / 1M input.
+      cacheDiscountFactor: 0.05 / 0.8,
+    },
+    // Thinking is always on. Sending effort 'none' returns HTTP 400.
+    reasoning: {
+      efforts: [
+        ReasoningEffort.LOW,
+        ReasoningEffort.MEDIUM,
+        ReasoningEffort.HIGH,
+        ReasoningEffort.XHIGH,
+        ReasoningEffort.MAX,
+      ],
+      providerDefault: ReasoningEffort.MAX,
+    },
+    source: {
+      url: 'https://platform.minimax.io/docs/api-reference/text-chat-openai',
+      verified: '2026-12-11',
+    },
+    openRouterOnly: false,
+  },
   {
     label: 'MiniMax M3.1 Flash',
     id: 'MiniMax-M3.1-Flash',

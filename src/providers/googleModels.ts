@@ -34,9 +34,8 @@ const LOW_TO_XHIGH_EFFORTS = [...LOW_TO_HIGH_EFFORTS, ReasoningEffort.XHIGH] as 
  * Includes Gemini 4 Carbon, Neon, Hydrogen and Argon, Gemini 3.x and 2.5 Pro/Flash variants.
  */
 export const GOOGLE_MODELS: readonly ModelEntry[] = [
-  // Gemini 4 Carbon (GA 2026-11-10). Same price card as Argon: introductory
-  // $2 input / $0.10 cached / $10 output through 2026-11-30, then $4 / $0.20 /
-  // $20 from 2026-12-01, one rate at any prompt size (ai.google.dev pricing).
+  // Gemini 4 Carbon (GA 2026-11-10). $4 input / $0.20 cached / $20 output
+  // per million tokens since December 1, 2026 (Google AI Studio pricing).
   // Implicit caching only (prompts >= 4,096 tokens, 95% off). Unified
   // 1,048,576-token window; synchronous output stops at 65,536, long decode
   // up to 1M needs `background: true`. thinking_level low / medium (default)
@@ -49,8 +48,8 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     provider: ModelProvider.GOOGLE,
     maxOutputTokens: 65536,
     contextWindow: 1048576,
-    inputPrice: 2.0,
-    outputPrice: 10.0,
+    inputPrice: 4.0,
+    outputPrice: 20.0,
     capabilities: {
       ...GOOGLE_DEFAULT_CAPABILITIES,
       cacheDiscountFactor: 0.05,
@@ -60,7 +59,7 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
       supportsNativeMCPServer: true,
     },
     reasoning: { efforts: LOW_TO_HIGH_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
-    source: { url: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon', verified: '2026-11-16' },
+    source: { url: 'https://aistudio.google.com/docs/pricing#gemini-4-carbon', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   // Gemini 4 Neon (stable, November 2026): sits between Carbon and Hydrogen
@@ -104,6 +103,7 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     label: 'Gemini 4 Hydrogen',
     id: 'gemini-4-hydrogen',
     shortName: 'gemini-4-hydrogen',
+    copilotFullName: 'gemini-4-hydrogen',
     openrouterFullName: 'google/gemini-4-hydrogen',
     provider: ModelProvider.GOOGLE,
     maxOutputTokens: 65536,
@@ -122,9 +122,8 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     source: { url: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen', verified: '2026-11-16' },
     openRouterOnly: false,
   },
-  // Gemini 4 Argon (GA 2026-10-13). Introductory pricing through 2026-11-30:
-  // $2 input / $0.10 cached / $10 output (thinking included), one rate at any
-  // prompt size; from 2026-12-01 $4 / $0.20 / $20 (ai.google.dev pricing).
+  // Gemini 4 Argon requests route to Gemini 4 Carbon at the same rates from
+  // December 15, 2026. $4 input / $0.20 cached / $20 output since December 1.
   // Implicit caching only (explicit cachedContents is not supported), 95% off
   // cached input. Input, thinking and output share a unified 1,048,576-token
   // window; synchronous requests cap max_output_tokens at 65,536 (more is a
@@ -139,8 +138,8 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     provider: ModelProvider.GOOGLE,
     maxOutputTokens: 65536,
     contextWindow: 1048576,
-    inputPrice: 2.0,
-    outputPrice: 10.0,
+    inputPrice: 4.0,
+    outputPrice: 20.0,
     capabilities: {
       ...GOOGLE_DEFAULT_CAPABILITIES,
       cacheDiscountFactor: 0.05,
@@ -150,8 +149,9 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
       supportsNativeMCPServer: true,
     },
     reasoning: { efforts: LOW_TO_HIGH_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
-    source: { url: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-argon', verified: '2026-10-16' },
+    source: { url: 'https://aistudio.google.com/docs/deprecations#gemini-4-models', verified: '2026-12-11' },
     openRouterOnly: false,
+    deprecated: true,
   },
   {
     label: 'Gemini 3.8 Flash',
@@ -180,6 +180,7 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     label: 'Gemini 3.7 Flash',
     id: 'gemini-3.7-flash',
     shortName: 'gemini-3.7-flash',
+    copilotFullName: 'gemini-3.7-flash',
     openrouterFullName: 'google/gemini-3.7-flash',
     provider: ModelProvider.GOOGLE,
     maxOutputTokens: 65536,

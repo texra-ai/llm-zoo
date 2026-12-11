@@ -38,6 +38,8 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     id: 'kimi-k3.1-pro',
     shortName: 'kimi-k3.1-pro',
     openrouterFullName: 'moonshotai/kimi-k3.1-pro',
+    // Kimi Code serves this model under `k3.1-pro` and defaults to high effort.
+    kimiSubscription: true,
     provider: ModelProvider.MOONSHOT,
     maxOutputTokens: 1048576,
     contextWindow: 1048576,
@@ -50,9 +52,33 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
       supportsAutoPromptCaching: true,
       // Cached input $0.20 / 1M vs $2.00 / 1M input (cache miss).
       cacheDiscountFactor: 0.2 / 2.0,
+      cacheWriteFactors: { '5m': 1, '1h': 2 },
     },
     reasoning: { efforts: KIMI_EFFORTS, providerDefault: ReasoningEffort.MAX },
     source: { url: 'https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart', verified: '2026-11-16' },
+    openRouterOnly: false,
+  },
+  {
+    label: 'Kimi K3.1 Pro Highspeed',
+    id: 'kimi-k3.1-pro-highspeed',
+    shortName: 'kimi-k3.1-pro-highspeed',
+    // Kimi Code serves this model under `k3.1-pro-highspeed` and defaults to high effort.
+    kimiSubscription: true,
+    provider: ModelProvider.MOONSHOT,
+    maxOutputTokens: 1048576,
+    contextWindow: 1048576,
+    inputPrice: 4.0,
+    outputPrice: 20.0,
+    capabilities: {
+      ...MOONSHOT_DEFAULT_CAPABILITIES,
+      supportsVision: true,
+      supportsInterleavedThinking: true,
+      supportsAutoPromptCaching: true,
+      cacheDiscountFactor: 0.2 / 4.0,
+      cacheWriteFactors: { '5m': 1, '1h': 2 },
+    },
+    reasoning: { efforts: KIMI_EFFORTS, providerDefault: ReasoningEffort.MAX },
+    source: { url: 'https://platform.kimi.ai/docs/pricing/chat', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   {
@@ -228,9 +254,10 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
       cacheDiscountFactor: 0.19 / 0.95,
     },
     reasoning: { efforts: [] },
-    source: { url: 'https://platform.kimi.ai/docs/guide/kimi-k2-7-code-quickstart', verified: '2026-09-30' },
+    source: { url: 'https://platform.kimi.ai/docs/models', verified: '2026-12-11' },
     // Not served on the vendor's own Responses API.
     openRouterOnly: true,
+    deprecated: true,
   },
   // kimi-k2.6: A model that can enable or disable thinking capability, enabled by default. You can disable thinking by using {"type": "disabled"}
   {
@@ -254,9 +281,10 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     },
     // `thinking: {type: enabled|disabled}` (default enabled); no effort parameter.
     reasoning: { efforts: [], off: [] },
-    source: { url: 'https://platform.kimi.ai/docs/guide/kimi-k2-6-quickstart', verified: '2026-09-30' },
+    source: { url: 'https://platform.kimi.ai/docs/models', verified: '2026-12-11' },
     // Not served on the vendor's own Responses API.
     openRouterOnly: true,
+    deprecated: true,
   },
   // kimi-k2.5: A model that can enable or disable thinking capability, enabled by default. You can disable thinking by using {"type": "disabled"}
   {
@@ -309,6 +337,7 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
       supportsAutoPromptCaching: true,
       // Cached input $0.30 / 1M vs $3.00 / 1M input (cache miss).
       cacheDiscountFactor: 0.3 / 3.0,
+      cacheWriteFactors: { '5m': 1, '1h': 2 },
     },
     reasoning: { efforts: KIMI_EFFORTS, providerDefault: ReasoningEffort.MAX },
     source: { url: 'https://platform.kimi.ai/docs/guide/use-reasoning-effort', verified: '2026-09-30' },
