@@ -752,6 +752,8 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativePdf: true,
       supportsNativeAudio: true,
     },
+    // https://developers.openai.com/api/docs/guides/persistent-reasoning
+    // Send reasoning.experimental.persistent with the hosted clock and omit effort.
     modes: ['persistent'],
     reasoning: { efforts: LOW_TO_MAX_EFFORTS },
     tiers: {
@@ -762,7 +764,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
         longContextPricing: { aboveInputTokens: 272_000, inputPrice: 32.0, outputPrice: 120.0, cacheDiscountFactor: 0.05 },
       },
     },
-    source: { url: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra', verified: '2026-12-12' },
+    source: { url: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra', verified: '2026-12-11' },
     requiresResponsesAPI: true,
     openRouterOnly: false,
   },
