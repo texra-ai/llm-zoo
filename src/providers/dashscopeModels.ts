@@ -18,8 +18,7 @@ const DASHSCOPE_DEFAULT_CAPABILITIES: ModelCapabilities = {
 
 /**
  * Alibaba DashScope (Qwen) model configurations.
- * Includes Qwen4 Max, Qwen 3.8 Max, Qwen 3.7 Plus, Qwen 3.8 Flash, Qwen 3 Max, Plus, and
- * Turbo variants. Prices are the Singapore (International) list prices.
+ * Prices are the Singapore (International) list prices.
  */
 export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
   // qwen4-max: Qwen4 flagship with image/video input. 1,000,000-token context,
@@ -55,6 +54,59 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
       providerDefault: ReasoningEffort.HIGH,
     },
     source: { url: 'https://www.alibabacloud.com/help/en/model-studio/qwen4-max', verified: '2026-11-16' },
+    openRouterOnly: false,
+  },
+  {
+    label: 'Qwen4 35B A3B',
+    id: 'qwen4-35b-a3b',
+    shortName: 'qwen4-35b-a3b',
+    provider: ModelProvider.DASHSCOPE,
+    maxOutputTokens: 131072,
+    contextWindow: 1000000,
+    inputPrice: 0.06,
+    outputPrice: 0.36,
+    capabilities: {
+      ...DASHSCOPE_DEFAULT_CAPABILITIES,
+      supportsNativeWebSearch: true,
+      supportsPromptCaching: true,
+      supportsAutoPromptCaching: true,
+      cacheDiscountFactor: 0.003 / 0.06,
+      cacheWriteFactors: { '5m': 0.075 / 0.06, '1h': 0.12 / 0.06 },
+    },
+    // Thinking mode shares a 256K budget between reasoning and output.
+    reasoning: {
+      efforts: [ReasoningEffort.LOW, ReasoningEffort.HIGH, ReasoningEffort.XHIGH],
+      off: [],
+      budget: true,
+      providerDefault: ReasoningEffort.HIGH,
+    },
+    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b', verified: '2026-12-11' },
+    openRouterOnly: false,
+  },
+  {
+    label: 'Qwen 3.8 Omni Flash',
+    id: 'qwen3.8-omni-flash',
+    shortName: 'qwen3.8-omni-flash',
+    provider: ModelProvider.DASHSCOPE,
+    maxOutputTokens: 131072,
+    contextWindow: 1000000,
+    // https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+    inputPrice: 0.15,
+    outputPrice: 0.47,
+    capabilities: {
+      ...DASHSCOPE_DEFAULT_CAPABILITIES,
+      supportsNativeAudio: true,
+      supportsNativeWebSearch: true,
+      supportsAutoPromptCaching: true,
+      cacheDiscountFactor: 0.016 / 0.15,
+    },
+    reasoning: {
+      efforts: [ReasoningEffort.LOW, ReasoningEffort.MEDIUM, ReasoningEffort.XHIGH],
+      off: [],
+      budget: true,
+      providerDefault: ReasoningEffort.XHIGH,
+    },
+    source: { url: 'https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-8-omni-flash', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   // qwen3.8-max: 2.4T-parameter MoE flagship with native image/video input.
