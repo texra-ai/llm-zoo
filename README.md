@@ -176,7 +176,7 @@ Of the 51 current models:
 | **Google** | 18 | 7 | Gemini 4 Carbon, Neon, Hydrogen and Argon, 3.8 Flash, 3.1 Pro, 1M context, audio input |
 | **Moonshot** | 14 | 6 | Kimi K3.1 Pro and K3 (1M context), K2.7 Code, K2.6, Kimi Code subscription |
 | **xAI** | 12 | 2 | Grok 4.7 (500K context), Grok Build 0.1, effort levels, vision |
-| **MiniMax** | 10 | 3 | M4, M3.1 Flash, M3 (1M context, configurable effort on M4 and M3.1 Flash) |
+| **MiniMax** | 10 | 3 | M4 and M3.1 Flash (1M context, configurable effort), M3 (1M context, can turn thinking off, long-context rates above 512K) |
 | **DeepSeek** | 6 | 2 | V4.1 Flash 1017 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
 | **DashScope** | 9 | 7 | Qwen4 Max and 35B A3B, Qwen3.8 Max / Flash / Omni Flash, Qwen3.7 Plus, 1M context |
 | **Meta** | 6 | 4 | Muse Wonder 1.0 (preview), Muse Ember 1.1 and 1.0, Muse Spark 1.3, 1M context, agentic + multimodal |

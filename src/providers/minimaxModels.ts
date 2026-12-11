@@ -33,6 +33,7 @@ export const MINIMAX_MODELS: readonly ModelEntry[] = [
     shortName: 'MiniMax-M4',
     openrouterFullName: 'minimax/minimax-m4',
     provider: ModelProvider.MINIMAX,
+    // max_completion_tokens maximum 262144 (recommended 131072).
     maxOutputTokens: 262144,
     contextWindow: 1000000,
     // https://platform.minimax.io/docs/pricing/overview
@@ -41,9 +42,10 @@ export const MINIMAX_MODELS: readonly ModelEntry[] = [
     capabilities: {
       ...MINIMAX_DEFAULT_CAPABILITIES,
       supportsVision: true,
-      supportsAssistantPrefill: false,
+      // Cache read $0.05 / 1M vs $0.80 / 1M input.
       cacheDiscountFactor: 0.05 / 0.8,
     },
+    // Thinking is always on. Sending effort 'none' returns HTTP 400.
     reasoning: {
       efforts: [
         ReasoningEffort.LOW,
