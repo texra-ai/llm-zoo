@@ -73,7 +73,8 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
       cacheDiscountFactor: 0.003 / 0.06,
       cacheWriteFactors: { '5m': 0.075 / 0.06, '1h': 0.12 / 0.06 },
     },
-    // Thinking mode shares a 256K budget between reasoning and output.
+    // Qwen4 effort levels and thinking budget:
+    // https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-via-dashscope
     reasoning: {
       efforts: [ReasoningEffort.LOW, ReasoningEffort.HIGH, ReasoningEffort.XHIGH],
       off: [],
