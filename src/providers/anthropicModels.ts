@@ -567,9 +567,11 @@ export const ANTHROPIC_MODELS: readonly ModelEntry[] = [
       supportsInterleavedThinking: true,
     },
     reasoning: { efforts: [], off: [], budget: true },
-    source: { url: 'https://platform.claude.com/docs/en/models/sonnet-4-5/overview', verified: '2026-09-30' },
+    source: { url: 'https://platform.claude.com/docs/en/about-claude/model-deprecations', verified: '2026-12-11' },
     openRouterOnly: false,
     deprecated: true,
+    // Claude API retirement covers the dated ID and this alias.
+    retired: true,
   },
   {
     label: 'Haiku 4.5',

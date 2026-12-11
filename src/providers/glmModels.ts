@@ -6,7 +6,7 @@ import {
   ReasoningEffort,
 } from '../ModelConfig';
 
-/** GLM-5.3 series: "only the low / high / max levels are supported". */
+/** GLM-5.4 and GLM-5.3 series support low, high, and max. */
 const LOW_HIGH_MAX_EFFORTS = [ReasoningEffort.LOW, ReasoningEffort.HIGH, ReasoningEffort.MAX] as const;
 
 /**
@@ -26,13 +26,34 @@ const GLM_DEFAULT_CAPABILITIES: ModelCapabilities = {
 
 /**
  * Zhipu AI GLM model configurations.
- * Includes GLM-5.3-Flash/FlashX, GLM-5.3, GLM-5.2, GLM-5.1, GLM-5V-Turbo, GLM-5, GLM-4.7, GLM-4.6, GLM-4.6V, and GLM-4.5 series.
+ * Includes GLM-5.4, the GLM-5.3 series, and earlier GLM models.
  *
  * Model name conventions:
  * - fullName: Model name for native Zhipu AI API (e.g., 'glm-5.2', 'glm-5')
  * - openrouterFullName: Model name for OpenRouter API (e.g., 'z-ai/glm-5.2')
  */
 export const GLM_MODELS: readonly ModelEntry[] = [
+  {
+    label: 'GLM-5.4',
+    id: 'glm-5.4',
+    shortName: 'glm-5.4',
+    openrouterFullName: 'z-ai/glm-5.4',
+    provider: ModelProvider.GLM,
+    maxOutputTokens: 131072,
+    contextWindow: 1000000,
+    // https://docs.z.ai/guides/overview/pricing
+    inputPrice: 1.4,
+    outputPrice: 4.4,
+    capabilities: {
+      ...GLM_DEFAULT_CAPABILITIES,
+      supportsVision: true,
+      cacheDiscountFactor: 0.26 / 1.4,
+    },
+    reasoning: { efforts: LOW_HIGH_MAX_EFFORTS, providerDefault: ReasoningEffort.MAX },
+    source: { url: 'https://docs.z.ai/guides/llm/glm-5.4', verified: '2026-12-11' },
+    // https://docs.z.ai/devpack/tool/codex lists GLM-5.4 on Responses.
+    openRouterOnly: false,
+  },
   // GLM-5.3-Flash (Native multimodal model, released 2026-08-26)
   // 1M-token context with mandatory reasoning and GLM-5.3's Low/High/Max tiers.
   {
