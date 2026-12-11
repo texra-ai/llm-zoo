@@ -153,13 +153,13 @@ Google routes Gemini 4 Argon requests to Gemini 4 Carbon from December 15, 2026,
 
 ### Capabilities
 
-Of the 50 current models:
+Of the 49 current models:
 
 | Capability | Count | Examples |
 |------------|-------|----------|
-| Reasoning | 49 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
-| Prompt caching | 49 | `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
-| Vision | 46 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
+| Reasoning | 48 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
+| Prompt caching | 48 | `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
+| Vision | 45 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
 | Effort levels | 40 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
 | Code execution | 21 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
 | Thinking can be turned off | 16 | `anthropic/claude-haiku-5-5`, `openai/gpt-6-luna`, `deepseek/deepseek-flash`, `dashscope/qwen3.8-max` |
@@ -175,7 +175,7 @@ Of the 50 current models:
 | **GLM** | 17 | 6 | GLM-5.4 with vision and 1M context, GLM-5.3 / Flash / FlashX |
 | **Google** | 18 | 6 | Gemini 4 Carbon, Neon and Hydrogen, 3.8 Flash, 3.1 Pro, 1M context, audio input |
 | **Moonshot** | 15 | 5 | Kimi K3.1 Pro, K3.1 Pro Highspeed, and K3 (1M context), Kimi Code subscription |
-| **xAI** | 12 | 2 | Grok 4.7 (500K context), Grok Build 0.1, effort levels, vision |
+| **xAI** | 12 | 1 | Grok 4.7 (500K context), effort levels, vision |
 | **MiniMax** | 10 | 3 | M4 and M3.1 Flash (1M context, configurable effort), M3 (1M context, can turn thinking off, long-context rates above 512K) |
 | **DeepSeek** | 6 | 2 | V4.1 Flash 1017 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
 | **DashScope** | 9 | 7 | Qwen4 Max and 35B A3B, Qwen3.8 Max / Flash / Omni Flash, Qwen3.7 Plus, 1M context |

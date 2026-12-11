@@ -56,8 +56,8 @@ export const XAI_MODELS: readonly ModelEntry[] = [
     source: { url: 'https://docs.x.ai/docs/guides/reasoning', verified: '2026-09-30' },
     openRouterOnly: false,
   },
-  // Grok Build 0.1: xAI's agentic coding model (successor to grok-code-fast-1,
-  // which has routed here since 2026-05-15). 256K context, text + image
+  // Grok Build 0.1 replaced grok-code-fast-1 and retired on November 19, 2026.
+  // Historical pricing: 256K context, text + image
   // input. $1.00 / $0.20 cached / $2.00 below 200K prompt tokens (2x above).
   // xAI publishes no max output, so the 128K value of the other Grok entries
   // is carried over.
@@ -87,8 +87,10 @@ export const XAI_MODELS: readonly ModelEntry[] = [
     },
     // Reasons; no documented reasoning_effort control.
     reasoning: { efforts: [] },
-    source: { url: 'https://docs.x.ai/docs/models/grok-build-0.1', verified: '2026-09-30' },
+    source: { url: 'https://docs.grok.com/developers/release-notes#grok-build-01-end-of-life', verified: '2026-12-11' },
     openRouterOnly: false,
+    deprecated: true,
+    retired: true,
   },
   // Grok 4.6: 500K context and $2/$6 (<200K tier) pricing per docs.x.ai, same
   // as 4.5. xAI publishes no max output tokens for any Grok model ("no text

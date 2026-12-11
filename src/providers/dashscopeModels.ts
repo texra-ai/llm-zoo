@@ -211,9 +211,10 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
     },
     // Hybrid thinking: enable_thinking toggles it (off by default); thinking_budget caps its length.
     reasoning: { efforts: [], off: [], budget: true },
-    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/deep-thinking', verified: '2026-09-30' },
+    source: { url: 'https://help.aliyun.com/en/model-studio/model-depreciation', verified: '2026-12-11' },
     openRouterOnly: false,
     deprecated: true,
+    retired: true,
   },
   {
     label: 'Qwen Plus',
