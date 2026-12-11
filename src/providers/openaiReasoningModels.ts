@@ -676,6 +676,8 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     // Superseded by GPT-6 Luna (`openai/gpt-6-luna`).
     deprecated: true,
   },
+  // GPT-6 models with image input also take PDFs through the Responses API.
+  // https://developers.openai.com/api/docs/guides/file-inputs (2026-12-11)
   // GPT-6 Astra (2026-09-04): OpenAI's flagship. Launched in the Trusted
   // Access Program, then opened the same day to Pro, Enterprise, and Business
   // Premium in ChatGPT Work and Codex, plus the API (Plus/Business followed
@@ -708,6 +710,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     // `none` returns HTTP 400; no default effort is documented for Astra.
     reasoning: { efforts: LOW_TO_MAX_EFFORTS },
@@ -750,6 +753,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     // Effort levels are listed on https://developers.openai.com/api/docs/models
     // (read 2026-11-18); the model page adds that `none` is rejected. No
@@ -795,6 +799,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     // Effort levels are listed on https://developers.openai.com/api/docs/models
     // (read 2026-11-18); the model page adds that `none` is rejected. No
@@ -852,6 +857,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     reasoning: { efforts: LOW_TO_MAX_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
     modes: ['pro'],
@@ -891,6 +897,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
     tiers: { fast: { inputPrice: 2, outputPrice: 10 } },
@@ -926,6 +933,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
     modes: ['pro'],
@@ -963,6 +971,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativeWebSearch: true,
       supportsNativeCodeExecution: true,
       supportsVision: true,
+      supportsNativePdf: true,
     },
     reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
     modes: ['pro'],
