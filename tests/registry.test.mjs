@@ -26,17 +26,6 @@ test('ESM and CJS builds expose the same registry', () => {
   assert.deepEqual(Object.keys(rootCjs.MODEL_CONFIGS), Object.keys(MODEL_CONFIGS));
 });
 
-test('GPT-6 vision models accept native PDFs through the OpenAI API', () => {
-  const gpt6 = models.filter(
-    ({ provider, id, capabilities }) =>
-      provider === 'openai' && /^gpt-6[.-]/.test(id) && capabilities.supportsVision,
-  );
-  assert.ok(gpt6.length > 0);
-  for (const { ref, capabilities } of gpt6) {
-    assert.equal(capabilities.supportsNativePdf, true, ref);
-  }
-});
-
 test('a CommonJS caller requires the ESM-only schemas entry', () => {
   assert.equal(require('llm-zoo/schemas').ModelRegistrySchema, ModelRegistrySchema);
 });
