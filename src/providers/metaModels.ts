@@ -39,6 +39,25 @@ const MUSE_SPARK_EFFORTS = [
  * (api.meta.ai/v1) and also listed on OpenRouter.
  */
 export const META_MODELS: readonly ModelEntry[] = [
+  // Standard rates at all context lengths: https://dev.meta.ai/docs/pricing-rate-limits
+  {
+    label: 'Muse Ember 1.1',
+    id: 'muse-ember-1.1',
+    shortName: 'muse-ember-1.1',
+    provider: ModelProvider.META,
+    maxOutputTokens: 524288,
+    contextWindow: 1048576,
+    inputPrice: 0.07,
+    outputPrice: 0.35,
+    capabilities: {
+      ...META_DEFAULT_CAPABILITIES,
+      cacheDiscountFactor: 0.002 / 0.07,
+      supportsNativeAudio: true,
+    },
+    reasoning: { efforts: [...MUSE_SPARK_EFFORTS, ReasoningEffort.MAX], providerDefault: ReasoningEffort.MAX },
+    source: { url: 'https://dev.meta.ai/docs/muse-ember', verified: '2026-12-11' },
+    openRouterOnly: false,
+  },
   // Muse Ember 1.0 (Meta's smallest reasoning model): $0.10 / $0.004 cached /
   // $0.50 up to 200K input tokens, 1M context, 524,288 max output,
   // text/image/video/audio/PDF input, effort minimal..max with default max
