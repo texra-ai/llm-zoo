@@ -73,15 +73,15 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
       cacheDiscountFactor: 0.003 / 0.06,
       cacheWriteFactors: { '5m': 0.075 / 0.06, '1h': 0.12 / 0.06 },
     },
-    // Qwen4 effort levels and thinking budget:
-    // https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-via-dashscope
+    // The DashScope reference lists the same effort mapping for both Qwen4 models.
     reasoning: {
       efforts: [ReasoningEffort.LOW, ReasoningEffort.HIGH, ReasoningEffort.XHIGH],
       off: [],
       budget: true,
       providerDefault: ReasoningEffort.HIGH,
     },
-    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b', verified: '2026-12-11' },
+    // Limits, capabilities, and rates: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+    source: { url: 'https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-via-dashscope', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   {

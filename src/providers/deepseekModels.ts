@@ -29,26 +29,20 @@ const DEEPSEEK_DEFAULT_CAPABILITIES: ModelCapabilities = {
  * - openrouterFullName: Model name for OpenRouter API (e.g., 'deepseek/deepseek-v3.2')
  */
 export const DEEPSEEK_MODELS: readonly ModelEntry[] = [
-  // DeepSeek-V4.1-Flash (Non-thinking Mode)
-  // Released 2026-09-10: a new Causal Encoder-Decoder architecture (the
-  // smallest model in DeepSeek's new architecture family) with native
-  // multimodal visual understanding folded into the base model, replacing
-  // the separate V4-Flash / V4-Flash-Vision-Exp split below. The canonical
-  // model id is `deepseek-flash`; the superseded `deepseek-v4-flash` and
+  // DeepSeek-V4.1-Flash-1017 serves the canonical model id `deepseek-flash`.
+  // The superseded `deepseek-v4-flash` and
   // `deepseek-v4-flash-vision-exp` ids continue to route here for
   // compatibility. Prices are the off-peak rate, which the pricing page
   // presents as the default ("Off-peak rates are half of the peak rates";
   // peak is 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri). DeepSeek announced an
-  // accompanying price reduction in the changelog, not on the pricing page.
-  // Sources: https://api-docs.deepseek.com/quick_start/pricing and
-  // https://api-docs.deepseek.com/updates/
-  // DeepSeek-V4.1-Flash (Thinking Mode)
+  // 1017 update without a pricing change.
+  // https://api-docs.deepseek.com/guides/thinking_mode/
   // reasoning_effort defaults to high. Flash resolves three distinct levels —
   // low, high, max — so all three are listed. minimal also maps onto low,
   // while medium and xhigh are compatibility aliases that both map onto high
   // and ultra maps onto max, so none of those are listed as distinct levels.
   {
-    label: 'DeepSeek V4.1 Flash',
+    label: 'DeepSeek V4.1 Flash (1017)',
     id: 'deepseek-flash',
     shortName: 'deepseek-flash',
     openrouterFullName: 'deepseek/deepseek-v4.1-flash',
@@ -65,7 +59,7 @@ export const DEEPSEEK_MODELS: readonly ModelEntry[] = [
       cacheDiscountFactor: 0.02,
     },
     reasoning: { efforts: LOW_HIGH_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.HIGH },
-    source: { url: 'https://api-docs.deepseek.com/guides/thinking_mode', verified: '2026-09-30' },
+    source: { url: 'https://api-docs.deepseek.com/quick_start/pricing/', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   // DeepSeek-V4-Flash (Non-thinking Mode)
@@ -169,10 +163,11 @@ export const DEEPSEEK_MODELS: readonly ModelEntry[] = [
       ...DEEPSEEK_DEFAULT_CAPABILITIES,
       supportsFunctionCalling: true,
       supportsAssistantPrefill: true,
+      supportsNativeWebSearch: true,
       cacheDiscountFactor: 0.022 / 0.66,
     },
     reasoning: { efforts: LOW_HIGH_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.HIGH },
-    source: { url: 'https://api-docs.deepseek.com/guides/thinking_mode', verified: '2026-09-30' },
+    source: { url: 'https://api-docs.deepseek.com/guides/responses_api/', verified: '2026-12-11' },
     openRouterOnly: false,
   },
   // DeepSeek-V3.2 (Non-thinking Mode)

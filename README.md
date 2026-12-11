@@ -163,7 +163,7 @@ Of the 50 current models:
 | Effort levels | 38 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
 | Code execution | 22 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
 | Thinking can be turned off | 17 | `anthropic/claude-haiku-5-5`, `openai/gpt-6-luna`, `deepseek/deepseek-flash`, `dashscope/qwen3.8-max`, `moonshot/kimi-k2.6` |
-| Web search | 21 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
+| Web search | 22 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
 | Fast tier + pro mode | 5 | `openai/gpt-6-astra`, `openai/gpt-6.1-sol`, `openai/gpt-6.2-sol`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
 
 ### Providers
@@ -177,7 +177,7 @@ Of the 50 current models:
 | **Moonshot** | 14 | 6 | Kimi K3.1 Pro and K3 (1M context), K2.7 Code, K2.6, Kimi Code subscription |
 | **xAI** | 12 | 2 | Grok 4.7 (500K context), Grok Build 0.1, effort levels, vision |
 | **MiniMax** | 9 | 2 | M3.1 Flash, M3 (1M context, thinking can be turned off, long-context tier above 512K) |
-| **DeepSeek** | 6 | 2 | V4.1 Flash (native vision, $0.15/1M), V4 Pro, three effort levels |
+| **DeepSeek** | 6 | 2 | V4.1 Flash 1017 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
 | **DashScope** | 9 | 7 | Qwen4 Max and 35B A3B, Qwen3.8 Max / Flash / Omni Flash, Qwen3.7 Plus, 1M context |
 | **Meta** | 6 | 4 | Muse Wonder 1.0 (preview), Muse Ember 1.1 and 1.0, Muse Spark 1.3, 1M context, agentic + multimodal |
 | **OpenRouter** | 2 | 0 | Llama 405B, QVQ-72B (retired) |
