@@ -38,7 +38,7 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     id: 'kimi-k3.1-pro',
     shortName: 'kimi-k3.1-pro',
     openrouterFullName: 'moonshotai/kimi-k3.1-pro',
-    // Kimi Code serves this model under `k3.1-pro`.
+    // Kimi Code serves this model under `k3.1-pro` and defaults to high effort.
     kimiSubscription: true,
     provider: ModelProvider.MOONSHOT,
     maxOutputTokens: 1048576,
@@ -62,7 +62,7 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     label: 'Kimi K3.1 Pro Highspeed',
     id: 'kimi-k3.1-pro-highspeed',
     shortName: 'kimi-k3.1-pro-highspeed',
-    // Kimi Code serves this model under `k3.1-pro-highspeed`.
+    // Kimi Code serves this model under `k3.1-pro-highspeed` and defaults to high effort.
     kimiSubscription: true,
     provider: ModelProvider.MOONSHOT,
     maxOutputTokens: 1048576,

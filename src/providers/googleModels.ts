@@ -180,6 +180,7 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     label: 'Gemini 3.7 Flash',
     id: 'gemini-3.7-flash',
     shortName: 'gemini-3.7-flash',
+    copilotFullName: 'gemini-3.7-flash',
     openrouterFullName: 'google/gemini-3.7-flash',
     provider: ModelProvider.GOOGLE,
     maxOutputTokens: 65536,

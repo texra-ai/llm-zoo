@@ -158,7 +158,7 @@ Of the 50 current models:
 | Capability | Count | Examples |
 |------------|-------|----------|
 | Reasoning | 49 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
-| Prompt caching | 49 | `anthropic/claude-opus-5-5`, `google/gemini-4-argon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
+| Prompt caching | 49 | `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
 | Vision | 46 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
 | Effort levels | 40 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
 | Code execution | 21 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
