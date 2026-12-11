@@ -38,7 +38,7 @@ model ID the provider's API takes: `anthropic/claude-opus-5-5`, `openai/gpt-6.1-
 pro mode or fast tier is a choice you make when calling it, not a separate model.
 
 A **selection** (a model plus how to run it) has a string form
-`provider/id[@effort][+pro]`:
+`provider/id[@effort][+mode]`:
 
 ```typescript
 import { parseModelRef, formatModelRef } from 'llm-zoo';
@@ -79,6 +79,8 @@ lookup('deepseek/deepseek-flash')?.reasoning;
 | `off` | Present when thinking can be turned off; lists the levels still accepted with thinking off (usually `[]`). Absent = always thinks. |
 | `budget` | Thinking length is set with a token budget (e.g. `thinking_budget`) rather than levels. |
 | `providerDefault` | The provider's documented level when a request names none (`'none'` = thinks only if asked). Omitted when undocumented. |
+
+Use `openai/gpt-6.3-astra+persistent` without a fixed effort for [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
 
 `modes: ['pro']` marks OpenAI models that accept `reasoning.mode: 'pro'`.
 
@@ -122,6 +124,7 @@ Claude Haiku 5.5 bills prompts over 100K tokens at $0.50 / $2.50; Muse Ember bil
 | `anthropic/claude-mythos-5-2` | $8 | $40 | ✓ | Anthropic |
 | `openai/gpt-6-astra` | $10 | $50 | ✓ | OpenAI |
 | `anthropic/claude-fable-5-2` | $8 | $40 | ✓ | Anthropic |
+| `openai/gpt-6.3-astra` | $8 | $40 | ✓ | OpenAI |
 | `openai/gpt-6.2-astra` | $8 | $40 | ✓ | OpenAI |
 | `openai/chat-latest` | $5 | $30 | | OpenAI |
 | `anthropic/claude-opus-5-5` | $4 | $20 | ✓ | Anthropic |
@@ -146,31 +149,31 @@ Google routes Gemini 4 Argon requests to Gemini 4 Carbon from December 15, 2026,
 
 | Context (tokens) | Models |
 |------------------|--------|
-| 1,050,000 | `openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6-astra`, `openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
+| 1,050,000 | `openai/gpt-6.3-astra`, `openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6-astra`, `openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
 | 1,048,576 | `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-3.8-flash`, `google/gemini-3.5-flash-lite`, `google/gemini-3.1-pro-preview`, `deepseek/deepseek-flash`, `deepseek/deepseek-v4-pro`, `moonshot/kimi-k3.1-pro`, `moonshot/kimi-k3.1-pro-highspeed`, `moonshot/kimi-k3`, `meta/muse-wonder-1.0`, `meta/muse-ember-1.1`, `meta/muse-ember-1.0`, `meta/muse-spark-1.3` |
 | 1,000,000 | `anthropic/claude-fable-5-2`, `anthropic/claude-fable-5-1`, `anthropic/claude-mythos-5-2`, `anthropic/claude-mythos-5-1`, `anthropic/claude-opus-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `glm/glm-5.4`, `glm/glm-5.3`, `glm/glm-5.3-flash`, `glm/glm-5.3-flashx`, `dashscope/qwen4-max`, `dashscope/qwen4-35b-a3b`, `dashscope/qwen3.8-omni-flash`, `dashscope/qwen3.8-max`, `dashscope/qwen3.8-flash`, `dashscope/qwen3.7-plus`, `dashscope/qwen-plus`, `minimax/MiniMax-M4`, `minimax/MiniMax-M3.1-Flash`, `minimax/MiniMax-M3` |
 | 500,000 | `xai/grok-4.7` |
 
 ### Capabilities
 
-Of the 49 current models:
+Of the 50 current models:
 
 | Capability | Count | Examples |
 |------------|-------|----------|
-| Reasoning | 48 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
-| Prompt caching | 48 | `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
-| Vision | 45 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
-| Effort levels | 40 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
-| Code execution | 21 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
+| Reasoning | 49 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
+| Prompt caching | 49 | `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
+| Vision | 46 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
+| Effort levels | 41 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
+| Code execution | 22 | `anthropic/claude-sonnet-5-5`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
 | Thinking can be turned off | 16 | `anthropic/claude-haiku-5-5`, `openai/gpt-6-luna`, `deepseek/deepseek-flash`, `dashscope/qwen3.8-max` |
-| Web search | 22 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
+| Web search | 23 | `anthropic/claude-opus-5-5`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
 | Fast tier + pro mode | 5 | `openai/gpt-6-astra`, `openai/gpt-6.1-sol`, `openai/gpt-6.2-sol`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
 
 ### Providers
 
 | Provider | Models | Current | Highlights |
 |----------|--------|---------|------------|
-| **OpenAI** | 46 | 8 | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.6 Terra, Chat Latest; fast tier and pro mode; Codex subscription windows |
+| **OpenAI** | 47 | 9 | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.6 Terra, Chat Latest; fast tier and pro mode; Codex subscription windows |
 | **Anthropic** | 28 | 7 | Fable 5.2, Fable 5.1, Mythos 5.2, Mythos 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5, 1M context, 97.5% cache savings on Fable/Mythos 5.2 and Fable/Mythos 5.1, PDF support |
 | **GLM** | 17 | 6 | GLM-5.4 with vision and 1M context, GLM-5.3 / Flash / FlashX |
 | **Google** | 18 | 6 | Gemini 4 Carbon, Neon and Hydrogen, 3.8 Flash, 3.1 Pro, 1M context, audio input |
@@ -295,7 +298,7 @@ interface ModelConfig {
   maxOutputTokens: number;
   capabilities: ModelCapabilities;
   reasoning?: ReasoningSpec;          // absent = never thinks
-  modes?: readonly 'pro'[];           // OpenAI reasoning.mode
+  modes?: readonly ('pro' | 'persistent')[];
   tiers?: { fast?: { inputPrice: number; outputPrice: number; longContextPricing?: LongContextPricing } };
   longContextPricing?: LongContextPricing;  // rates for a whole request above a prompt size
   source?: { url: string; verified: string };  // official page + date read
@@ -324,7 +327,7 @@ interface ReasoningSpec {
 interface ModelSelection {
   ref: ModelRef;
   effort?: ReasoningEffort;  // 'none' = thinking off
-  mode?: 'pro';
+  mode?: 'pro' | 'persistent';
 }
 
 interface ModelCapabilities {

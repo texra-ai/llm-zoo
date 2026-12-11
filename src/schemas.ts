@@ -15,7 +15,7 @@
  */
 
 import { Schema } from 'effect';
-import { ModelProvider, ReasoningEffort } from './ModelConfig';
+import { ModelProvider, ReasoningEffort, REASONING_MODES } from './ModelConfig';
 
 export const ReasoningEffortSchema = Schema.Enum(ReasoningEffort);
 
@@ -74,7 +74,7 @@ export const ModelRefSchema = Schema.TemplateLiteral([Schema.Literals(Object.val
 
 const selectionFields = {
   effort: Schema.optional(ReasoningEffortSchema),
-  mode: Schema.optional(Schema.Literal('pro')),
+  mode: Schema.optional(Schema.Literals(REASONING_MODES)),
 };
 
 /** A model plus how to run it; see `ModelSelection`. */
@@ -93,7 +93,7 @@ export const ModelConfigSchema = Schema.Struct({
   contextWindow: Schema.Finite,
   capabilities: ModelCapabilitiesSchema,
   reasoning: Schema.optional(ReasoningSpecSchema),
-  modes: Schema.optional(Schema.Array(Schema.Literal('pro'))),
+  modes: Schema.optional(Schema.Array(Schema.Literals(REASONING_MODES))),
   tiers: Schema.optional(
     Schema.Struct({
       fast: Schema.optional(

@@ -10,6 +10,7 @@ import {
   ModelRef,
   ModelSelection,
   ReasoningEffort,
+  REASONING_MODES,
 } from './ModelConfig';
 import { MODEL_CONFIGS } from './ModelRegistry';
 
@@ -54,7 +55,7 @@ export function exists(ref: string): boolean {
 const EFFORTS = new Set<string>(Object.values(ReasoningEffort));
 
 /**
- * Read a model selection written as `provider/id[@effort][+pro]`. Returns `undefined` when the model is not
+ * Read a model selection written as `provider/id[@effort][+mode]`. Returns `undefined` when the model is not
  * in the registry or the effort is not a known level. Whether the model
  * accepts that effort is left to the caller, which knows its own defaults.
  *
@@ -68,23 +69,25 @@ const EFFORTS = new Set<string>(Object.values(ReasoningEffort));
  */
 export function parseModelRef(input: string): ModelSelection | undefined {
   const text = input.trim();
-  const match = /^([^@+]+?)(?:@([a-z]+))?(\+pro)?$/.exec(text);
+  const match = /^([^@+]+?)(?:@([a-z]+))?(?:\+([a-z]+))?$/.exec(text);
   if (!match) return undefined;
-  const [, ref = '', effort, pro] = match;
+  const [, ref = '', effort, suffix] = match;
+  const mode = REASONING_MODES.find(value => value === suffix);
+  if (suffix !== undefined && mode === undefined) return undefined;
   if (!exists(ref)) return undefined;
   if (effort !== undefined && !EFFORTS.has(effort)) return undefined;
   return {
     ref: ref as ModelRef,
     ...(effort !== undefined && { effort: effort as ReasoningEffort }),
-    ...(pro !== undefined && { mode: 'pro' as const }),
+    ...(mode !== undefined && { mode }),
   };
 }
 
 /**
- * Write a model selection in its string form, `provider/id[@effort][+pro]`.
+ * Write a model selection in its string form, `provider/id[@effort][+mode]`.
  */
 export function formatModelRef(selection: ModelSelection): string {
-  return `${selection.ref}${selection.effort ? `@${selection.effort}` : ''}${selection.mode === 'pro' ? '+pro' : ''}`;
+  return `${selection.ref}${selection.effort ? `@${selection.effort}` : ''}${selection.mode ? `+${selection.mode}` : ''}`;
 }
 
 // ============================================================================
