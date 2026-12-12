@@ -71,8 +71,9 @@ export interface ReasoningSpec {
   providerDefault?: ReasoningEffort;
 }
 
-/** Request modes beyond the provider default. OpenAI's Responses API accepts `reasoning.mode: 'pro'`. */
-export type ReasoningMode = 'pro';
+/** Request modes beyond the provider default. Persistent reasoning replaces fixed effort. */
+export const REASONING_MODES = ['pro', 'persistent'] as const;
+export type ReasoningMode = (typeof REASONING_MODES)[number];
 
 /** Per-token prices, USD per million tokens. */
 export interface TokenPrices {
@@ -127,7 +128,7 @@ export enum ModelProvider {
 export type ModelRef = `${ModelProvider}/${string}`;
 
 /**
- * A model plus how to run it. Written as a string: `provider/id[@effort][+pro]`,
+ * A model plus how to run it. Written as a string: `provider/id[@effort][+mode]`,
  * e.g. `anthropic/claude-opus-5@high`. `effort: 'none'` turns thinking off.
  * Service tiers are not part of a selection: they are a routing choice of the
  * caller.
