@@ -17,6 +17,11 @@ const OPENAI_REASONING_DEFAULT_CAPABILITIES: ModelCapabilities = {
   supportsIntermDevMsgs: true,
 };
 
+// `reasoning.updates`: the reasoning guide (read 2026-12-13) says "On supported
+// GPT-6 and later models" a `configuration_update` item changes effort
+// mid-conversation, and names no model it excludes; every GPT-6 entry is
+// read as supported. Its example uses `gpt-6-astra`; no model page lists it.
+// https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation
 // `reasoning.effort` lists from each model page (developers.openai.com/api/docs/models/<id>).
 // Models that accept `none` turn thinking off with it (`off: []`). Pro mode
 // (`reasoning.mode: 'pro'`) is documented for GPT-5.6 and GPT-6 models only;
@@ -24,9 +29,6 @@ const OPENAI_REASONING_DEFAULT_CAPABILITIES: ModelCapabilities = {
 // GPT-5.6 and later bill cache writes: 1.25x input for a 30-minute write and
 // 2.5x for a 12-hour one (prompt-caching guide and pricing page, read
 // 2026-11-18). GPT-5.5 and earlier carry no cache-write charge.
-// GPT-6 and later take a `configuration_update` item that changes effort
-// mid-conversation (`reasoning.updates`):
-// https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation (2026-12-13)
 const OPENAI_CACHE_WRITE_FACTORS = { '30m': 1.25, '12h': 2.5 } as const;
 const LOW_TO_HIGH_EFFORTS = [ReasoningEffort.LOW, ReasoningEffort.MEDIUM, ReasoningEffort.HIGH] as const;
 const MINIMAL_TO_HIGH_EFFORTS = [ReasoningEffort.MINIMAL, ...LOW_TO_HIGH_EFFORTS] as const;

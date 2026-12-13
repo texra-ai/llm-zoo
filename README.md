@@ -79,7 +79,7 @@ lookup('deepseek/deepseek-flash')?.reasoning;
 | `off` | Present when thinking can be turned off; lists the levels still accepted with thinking off (usually `[]`). Absent = always thinks. |
 | `budget` | Thinking length is set with a token budget (e.g. `thinking_budget`) rather than levels. |
 | `providerDefault` | The provider's documented level when a request names none (`'none'` = thinks only if asked). Omitted when undocumented. |
-| `updates` | The effort can change mid-conversation through a Responses `configuration_update` item, without changing the request's own `reasoning` (OpenAI GPT-6 and later). |
+| `updates` | The effort can change mid-conversation through a Responses `configuration_update` item, without changing the request's own `reasoning` (OpenAI GPT-6 and later). Standard mode only: not documented for `pro` or `persistent`. |
 
 Use `openai/gpt-6.3-astra+persistent` without a fixed effort for [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
 

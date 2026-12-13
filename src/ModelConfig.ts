@@ -72,7 +72,8 @@ export interface ReasoningSpec {
   /**
    * The effort can change mid-conversation without changing the request's
    * own `reasoning`: a Responses `configuration_update` input item sets it
-   * for the responses after it (OpenAI, GPT-6 and later).
+   * for the responses after it (OpenAI, GPT-6 and later). Standard mode
+   * only: not documented for `pro` or `persistent` modes.
    */
   updates?: boolean;
 }
