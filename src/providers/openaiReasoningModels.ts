@@ -17,6 +17,13 @@ const OPENAI_REASONING_DEFAULT_CAPABILITIES: ModelCapabilities = {
   supportsIntermDevMsgs: true,
 };
 
+// `reasoning.updates`: the reasoning guide (read 2026-12-13) says "On supported
+// GPT-6 and later models" a `configuration_update` item changes effort
+// mid-conversation, and names no model it excludes; every GPT-6 entry is
+// read as supported. Its example uses `gpt-6-astra`; no model page lists it.
+// The API changelog (2026-09-03) names GPT-6 Astra alone for the control:
+// https://developers.openai.com/api/docs/changelog
+// https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation
 // `reasoning.effort` lists from each model page (developers.openai.com/api/docs/models/<id>).
 // Models that accept `none` turn thinking off with it (`off: []`). Pro mode
 // (`reasoning.mode: 'pro'`) is documented for GPT-5.6 and GPT-6 models only;
@@ -713,7 +720,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsNativePdf: true,
     },
     // `none` returns HTTP 400; no default effort is documented for Astra.
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, updates: true },
     modes: ['pro'],
     tiers: { fast: { inputPrice: 20, outputPrice: 100 } },
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-6-astra', verified: '2026-09-30' },
@@ -755,7 +762,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     // https://developers.openai.com/api/docs/guides/persistent-reasoning
     // Send reasoning.experimental.persistent with the hosted clock and omit effort.
     modes: ['persistent'],
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, updates: true },
     tiers: {
       fast: {
         inputPrice: 16,
@@ -803,7 +810,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     // Effort levels are listed on https://developers.openai.com/api/docs/models
     // (read 2026-11-18); the model page adds that `none` is rejected. No
     // default effort is documented for this model.
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, updates: true },
     tiers: {
       fast: {
         inputPrice: 16,
@@ -850,7 +857,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     // Effort levels are listed on https://developers.openai.com/api/docs/models
     // (read 2026-11-18); the model page adds that `none` is rejected. No
     // default effort is documented for this model.
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, updates: true },
     modes: ['pro'],
     tiers: {
       fast: {
@@ -905,7 +912,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsVision: true,
       supportsNativePdf: true,
     },
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, providerDefault: ReasoningEffort.MEDIUM, updates: true },
     modes: ['pro'],
     tiers: { fast: { inputPrice: 4, outputPrice: 20 } },
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-6.1-sol', verified: '2026-09-30' },
@@ -946,7 +953,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsVision: true,
       supportsNativePdf: true,
     },
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM, updates: true },
     tiers: { fast: { inputPrice: 2, outputPrice: 10 } },
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-6.1-terra', verified: '2026-10-27' },
     // Tool calling requires the Responses API.
@@ -982,7 +989,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsVision: true,
       supportsNativePdf: true,
     },
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM, updates: true },
     modes: ['pro'],
     tiers: { fast: { inputPrice: 4, outputPrice: 20 } },
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-6-sol', verified: '2026-09-30' },
@@ -1020,7 +1027,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
       supportsVision: true,
       supportsNativePdf: true,
     },
-    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM },
+    reasoning: { efforts: LOW_TO_MAX_EFFORTS, off: [], providerDefault: ReasoningEffort.MEDIUM, updates: true },
     modes: ['pro'],
     tiers: { fast: { inputPrice: 0.2, outputPrice: 1 } },
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-6-luna', verified: '2026-09-30' },

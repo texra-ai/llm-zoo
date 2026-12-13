@@ -69,6 +69,13 @@ export interface ReasoningSpec {
    * when the model thinks only if asked. A fact, not a recommendation.
    */
   providerDefault?: ReasoningEffort;
+  /**
+   * The effort can change mid-conversation without changing the request's
+   * own `reasoning`: a Responses `configuration_update` input item sets it
+   * for the responses after it (OpenAI, GPT-6 and later). Standard mode
+   * only: not documented for `pro` or `persistent` modes.
+   */
+  updates?: boolean;
 }
 
 /** Request modes beyond the provider default. Persistent reasoning replaces fixed effort. */

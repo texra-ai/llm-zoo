@@ -58,6 +58,7 @@ export const ReasoningSpecSchema = Schema.Struct({
   off: Schema.optional(EffortListSchema),
   budget: Schema.optional(Schema.Boolean),
   providerDefault: Schema.optional(ReasoningEffortSchema),
+  updates: Schema.optional(Schema.Boolean),
 });
 
 /** Rates billed for a whole request whose prompt is above the threshold. */
