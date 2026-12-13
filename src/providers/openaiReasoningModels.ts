@@ -21,6 +21,8 @@ const OPENAI_REASONING_DEFAULT_CAPABILITIES: ModelCapabilities = {
 // GPT-6 and later models" a `configuration_update` item changes effort
 // mid-conversation, and names no model it excludes; every GPT-6 entry is
 // read as supported. Its example uses `gpt-6-astra`; no model page lists it.
+// The API changelog (2026-09-03) names GPT-6 Astra alone for the control:
+// https://developers.openai.com/api/docs/changelog
 // https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation
 // `reasoning.effort` lists from each model page (developers.openai.com/api/docs/models/<id>).
 // Models that accept `none` turn thinking off with it (`off: []`). Pro mode
