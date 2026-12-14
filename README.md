@@ -180,7 +180,7 @@ Of the 50 current models:
 | **Moonshot** | 15 | 5 | Kimi K3.1 Pro, K3.1 Pro Highspeed, and K3 (1M context), Kimi Code subscription |
 | **xAI** | 12 | 1 | Grok 4.7 (500K context), effort levels, vision |
 | **MiniMax** | 10 | 3 | M4 and M3.1 Flash (1M context, configurable effort), M3 (1M context, can turn thinking off, long-context rates above 512K) |
-| **DeepSeek** | 6 | 2 | V4.1 Flash 1017 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
+| **DeepSeek** | 6 | 2 | V4.1 Flash 1214 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
 | **DashScope** | 9 | 7 | Qwen4 Max and 35B A3B, Qwen3.8 Max / Flash / Omni Flash, Qwen3.7 Plus, 1M context |
 | **Meta** | 6 | 4 | Muse Wonder 1.0 (preview), Muse Ember 1.1 and 1.0, Muse Spark 1.3, 1M context, agentic + multimodal |
 | **OpenRouter** | 2 | 0 | Llama 405B, QVQ-72B (retired) |
