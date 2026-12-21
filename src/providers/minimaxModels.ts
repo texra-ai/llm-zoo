@@ -24,7 +24,7 @@ const MINIMAX_DEFAULT_CAPABILITIES: ModelCapabilities = {
 
 /**
  * MiniMax model configurations.
- * Includes M4, M3.1 Flash, M3, and earlier MiniMax models.
+ * Includes M4, M4 Highspeed, M3.1 Flash, M3, and earlier MiniMax models.
  */
 export const MINIMAX_MODELS: readonly ModelEntry[] = [
   {
@@ -60,6 +60,36 @@ export const MINIMAX_MODELS: readonly ModelEntry[] = [
       url: 'https://platform.minimax.io/docs/api-reference/text-chat-openai',
       verified: '2026-12-11',
     },
+    openRouterOnly: false,
+  },
+  // The same model as MiniMax M4 at twice the price, served faster.
+  {
+    label: 'MiniMax M4 Highspeed',
+    id: 'MiniMax-M4-Highspeed',
+    shortName: 'MiniMax-M4-Highspeed',
+    provider: ModelProvider.MINIMAX,
+    maxOutputTokens: 262144,
+    contextWindow: 1000000,
+    inputPrice: 1.6,
+    outputPrice: 6.2,
+    capabilities: {
+      ...MINIMAX_DEFAULT_CAPABILITIES,
+      supportsVision: true,
+      // Cache read $0.10 / 1M vs $1.60 / 1M input.
+      cacheDiscountFactor: 0.1 / 1.6,
+    },
+    // Thinking is always on.
+    reasoning: {
+      efforts: [
+        ReasoningEffort.LOW,
+        ReasoningEffort.MEDIUM,
+        ReasoningEffort.HIGH,
+        ReasoningEffort.XHIGH,
+        ReasoningEffort.MAX,
+      ],
+      providerDefault: ReasoningEffort.MAX,
+    },
+    source: { url: 'https://platform.minimax.io/docs/guides/text-models-matrix.md', verified: '2026-12-21' },
     openRouterOnly: false,
   },
   {

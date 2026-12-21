@@ -31,7 +31,7 @@ const LOW_TO_XHIGH_EFFORTS = [...LOW_TO_HIGH_EFFORTS, ReasoningEffort.XHIGH] as 
 
 /**
  * Google Gemini model configurations.
- * Includes Gemini 4 Carbon, Neon, Hydrogen and Argon, Gemini 3.x and 2.5 Pro/Flash variants.
+ * Includes Gemini Helium, Gemini 4 Carbon, Neon, Hydrogen and Argon, Gemini 3.x and 2.5 Pro/Flash variants.
  */
 export const GOOGLE_MODELS: readonly ModelEntry[] = [
   // Gemini 4 Carbon (GA 2026-11-10). $4 input / $0.20 cached / $20 output
@@ -90,6 +90,33 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     },
     reasoning: { efforts: LOW_TO_XHIGH_EFFORTS, providerDefault: ReasoningEffort.HIGH },
     source: { url: 'https://ai.google.dev/gemini-api/docs/models/gemini-4-neon', verified: '2026-11-19' },
+    openRouterOnly: false,
+  },
+  // Gemini Helium (GA 2026-12-18). $1.50 input / $0.075 cached / $7.50 output
+  // (thinking billed as output). Implicit caching only. Unified 1,048,576-token
+  // window; a request defaults to at most 65,536 output tokens. thinking_level
+  // minimal (near-off) / low / medium / high (default) / xhigh.
+  {
+    label: 'Gemini Helium',
+    id: 'gemini-helium',
+    shortName: 'gemini-helium',
+    provider: ModelProvider.GOOGLE,
+    maxOutputTokens: 65536,
+    contextWindow: 1048576,
+    inputPrice: 1.5,
+    outputPrice: 7.5,
+    capabilities: {
+      ...GOOGLE_DEFAULT_CAPABILITIES,
+      cacheDiscountFactor: 0.05,
+      supportsPromptCaching: false,
+      supportsAutoPromptCaching: true,
+      supportsNativeCodeExecution: true,
+    },
+    reasoning: {
+      efforts: [ReasoningEffort.MINIMAL, ...LOW_TO_XHIGH_EFFORTS],
+      providerDefault: ReasoningEffort.HIGH,
+    },
+    source: { url: 'https://aistudio.google.com/docs/models/gemini-helium', verified: '2026-12-21' },
     openRouterOnly: false,
   },
   // Gemini 4 Hydrogen (GA 2026-11-12), adapted from Carbon for speed.
