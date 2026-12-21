@@ -299,6 +299,7 @@ export const GOOGLE_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: LOW_TO_HIGH_EFFORTS, providerDefault: ReasoningEffort.HIGH },
     source: { url: 'https://ai.google.dev/gemini-api/docs/thinking', verified: '2026-09-30' },
     openRouterOnly: false,
+    deprecated: true,
   },
   {
     label: 'Gemini 3.1 Flash-Lite',

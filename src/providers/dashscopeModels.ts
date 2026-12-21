@@ -135,6 +135,7 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: [], off: [], budget: true },
     source: { url: 'https://www.alibabacloud.com/help/en/model-studio/deep-thinking', verified: '2026-09-30' },
     openRouterOnly: false,
+    deprecated: true,
   },
   // qwen3.7-plus (= qwen3.7-plus-2026-05-26): image/video input.
   // 1,000,000-token context, 131,072 max output. Prices are the <=256K-input
@@ -234,6 +235,7 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: [], off: [], budget: true },
     source: { url: 'https://www.alibabacloud.com/help/en/model-studio/deep-thinking', verified: '2026-09-30' },
     openRouterOnly: false,
+    deprecated: true,
   },
   {
     label: 'Qwen Turbo',
