@@ -180,7 +180,7 @@ export const OPENAI_MODELS: readonly ModelEntry[] = [
     deprecated: true,
   },
   // Chat Latest (`chat-latest`): moving alias for the latest Instant model
-  // used in ChatGPT; OpenAI recommends GPT-6 Astra for production API use.
+  // used in ChatGPT; OpenAI recommends GPT-6.3 Astra for production API use.
   // $5 / $30, cached input $0.50 (0.1x); no Fast-tier price. Text + image
   // input; no reasoning token support listed. Responses tools: web search,
   // file search, code interpreter, MCP.
@@ -203,6 +203,7 @@ export const OPENAI_MODELS: readonly ModelEntry[] = [
     },
     source: { url: 'https://developers.openai.com/api/docs/models/chat-latest', verified: '2026-09-30' },
     openRouterOnly: false,
+    deprecated: true,
   },
   {
     label: 'ChatGPT-4o Latest',

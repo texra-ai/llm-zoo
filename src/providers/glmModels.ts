@@ -202,6 +202,7 @@ export const GLM_MODELS: readonly ModelEntry[] = [
     source: { url: 'https://docs.z.ai/guides/vlm/glm-5v-turbo', verified: '2026-09-30' },
     // Not served on the vendor's own Responses API.
     openRouterOnly: true,
+    deprecated: true,
   },
   // GLM-5 (Flagship open-source model)
   {
@@ -246,6 +247,7 @@ export const GLM_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: [], off: [] },
     source: { url: 'https://docs.z.ai/guides/llm/glm-5-turbo', verified: '2026-09-30' },
     openRouterOnly: false,
+    deprecated: true,
   },
   // GLM-4.7 (Enhanced programming and multi-step reasoning)
   {

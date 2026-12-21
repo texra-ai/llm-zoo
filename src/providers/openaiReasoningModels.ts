@@ -724,6 +724,7 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     requiresResponsesAPI: true,
     openRouterOnly: false,
     codexSubscription: { contextWindow: 272000 },
+    deprecated: true,
   },
   {
     label: 'GPT-6.3 Astra',
