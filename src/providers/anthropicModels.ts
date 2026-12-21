@@ -52,8 +52,8 @@ const LOW_TO_HIGH_EFFORTS = [
 /**
  * Anthropic Claude model configurations.
  * Includes Claude Fable 5.2, Claude Fable 5.1, Claude Mythos 5.2, Claude Mythos 5.1, Claude Fable 5,
- * Claude Mythos 5, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, and
- * 5.x/4.x/3.x Opus, Sonnet, and Haiku variants.
+ * Claude Mythos 5, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5,
+ * Claude Sonnet 5.5, Claude Haiku 5.5, and 5.x/4.x/3.x Opus, Sonnet, and Haiku variants.
  */
 export const ANTHROPIC_MODELS: readonly ModelEntry[] = [
   {
@@ -222,6 +222,35 @@ export const ANTHROPIC_MODELS: readonly ModelEntry[] = [
     // Superseded by Claude Mythos 5.1 (same specs/pricing, cheaper cache reads).
     deprecated: true,
   },
+  // Opus 5.6 (2026-12-21): $4 / $20, cache reads $0.20 (0.05x base input).
+  // Adaptive thinking is always on (disabled or budgeted thinking returns a
+  // 400); default effort is `medium`. Requires 30-day data retention: without
+  // it the API returns a 400, so Opus 5.5 stays the zero-retention choice.
+  {
+    label: 'Opus 5.6',
+    id: 'claude-opus-5-6',
+    shortName: 'claude-opus-5-6',
+    openrouterFullName: 'anthropic/claude-opus-5.6',
+    provider: ModelProvider.ANTHROPIC,
+    maxOutputTokens: 128000,
+    contextWindow: 1000000,
+    inputPrice: 4.0,
+    outputPrice: 20.0,
+    capabilities: {
+      ...ANTHROPIC_DEFAULT_CAPABILITIES,
+      supportsIntermDevMsgs: true,
+      cacheDiscountFactor: 0.05,
+      supportsNativeMCPServer: true,
+      supportsNativeWebSearch: true,
+      supportsDynamicFilteringWebSearch: true,
+      supportsNativeCodeExecution: true,
+      supportsAssistantPrefill: false,
+      supportsInterleavedThinking: true,
+    },
+    reasoning: { efforts: ANTHROPIC_REASONING_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
+    source: { url: 'https://platform.claude.com/docs/en/models/opus-5-6/overview', verified: '2026-12-21' },
+    openRouterOnly: false,
+  },
   // Opus 5.5 (2026-09-22): $4 / $20, cache reads $0.20 (0.05x base input).
   // Adaptive thinking is always on (disabled or budgeted thinking returns a
   // 400), so there is no non-thinking variant; default effort is `medium`.
@@ -356,6 +385,34 @@ export const ANTHROPIC_MODELS: readonly ModelEntry[] = [
     source: { url: 'https://platform.claude.com/docs/en/build-with-claude/effort', verified: '2026-09-30' },
     openRouterOnly: false,
     deprecated: true,
+  },
+  // Sonnet 5.6 (2026-12-21): $2 / $10, cache reads $0.10 (0.05x base input).
+  // Adaptive thinking is always on: `disabled` and Sonnet 5.5's
+  // `between_tools` both return a 400. Default effort is `medium` (Sonnet
+  // 5.5's is `high`).
+  {
+    label: 'Sonnet 5.6',
+    id: 'claude-sonnet-5-6',
+    shortName: 'claude-sonnet-5-6',
+    openrouterFullName: 'anthropic/claude-sonnet-5.6',
+    provider: ModelProvider.ANTHROPIC,
+    maxOutputTokens: 128000,
+    contextWindow: 1000000,
+    inputPrice: 2.0,
+    outputPrice: 10.0,
+    capabilities: {
+      ...ANTHROPIC_DEFAULT_CAPABILITIES,
+      supportsIntermDevMsgs: true,
+      cacheDiscountFactor: 0.05,
+      supportsNativeWebSearch: true,
+      supportsDynamicFilteringWebSearch: true,
+      supportsNativeCodeExecution: true,
+      supportsAssistantPrefill: false,
+      supportsInterleavedThinking: true,
+    },
+    reasoning: { efforts: ANTHROPIC_REASONING_EFFORTS, providerDefault: ReasoningEffort.MEDIUM },
+    source: { url: 'https://platform.claude.com/docs/en/models/sonnet-5-6/overview', verified: '2026-12-21' },
+    openRouterOnly: false,
   },
   // Sonnet 5.5 (2026-09-28): $2 / $10, cache reads $0.10 (0.05x; cut from
   // $0.20 on 2026-10-07, release notes). Adaptive thinking is on by default
