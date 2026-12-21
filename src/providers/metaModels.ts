@@ -90,7 +90,6 @@ export const META_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: [...MUSE_SPARK_EFFORTS, ReasoningEffort.MAX], providerDefault: ReasoningEffort.MAX },
     source: { url: 'https://dev.meta.ai/docs/muse-ember', verified: '2026-11-16' },
     openRouterOnly: false,
-    deprecated: true,
   },
   // Muse Wonder 1.0 (preview, released 2026-10-12): Standard tier $4 / $0.20
   // cached / $20, 1M context, text/image/video/audio/PDF input, effort

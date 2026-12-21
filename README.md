@@ -101,16 +101,18 @@ Current models only (retired and deprecated models excluded).
 | `dashscope/qwen4-35b-a3b` | $0.06 | $0.36 | DashScope |
 | `meta/muse-ember-1.1` | $0.07 | $0.35 | Meta |
 | `openai/gpt-6-luna` | $0.10 | $0.50 | OpenAI |
+| `meta/muse-ember-1.0` | $0.10 | $0.50 | Meta |
 | `anthropic/claude-haiku-5-5` | $0.10 | $0.50 | Anthropic |
 | `dashscope/qwen3.8-flash` | $0.15 | $0.47 | DashScope |
 | `dashscope/qwen3.8-omni-flash` | $0.15 | $0.47 | DashScope |
 | `glm/glm-5.3-flash` | $0.15 | $0.50 | GLM |
 | `deepseek/deepseek-flash` | $0.15 | $0.60 | DeepSeek |
 | `minimax/MiniMax-M3.1-Flash` | $0.15 | $0.60 | MiniMax |
+| `minimax/MiniMax-M3` | $0.30 | $1.20 | MiniMax |
 | `google/gemini-3.5-flash-lite` | $0.30 | $2.50 | Google |
 | `glm/glm-5.3-flashx` | $0.37 | $1.25 | GLM |
 
-Claude Haiku 5.5 bills prompts over 100K tokens at $0.50 / $2.50.
+Claude Haiku 5.5 bills prompts over 100K tokens at $0.50 / $2.50; Muse Ember bills prompts over 200K at $0.30 / $1.50.
 
 ### Premium ($/1M tokens)
 
@@ -127,6 +129,9 @@ Claude Haiku 5.5 bills prompts over 100K tokens at $0.50 / $2.50.
 | `google/gemini-4-carbon` | $4 | $20 | ✓ | Google |
 | `moonshot/kimi-k3.1-pro-highspeed` | $4 | $20 | ✓ | Moonshot |
 | `google/gemini-4-neon` | $3 | $15 | ✓ | Google |
+| `moonshot/kimi-k3` | $3 | $15 | ✓ | Moonshot |
+| `openai/gpt-5.6-terra` | $2 | $12 | ✓ | OpenAI |
+| `google/gemini-3.1-pro-preview` | $2 | $12 | ✓ | Google |
 | `moonshot/kimi-k3.1-pro` | $2 | $10 | ✓ | Moonshot |
 | `anthropic/claude-sonnet-5-6` | $2 | $10 | ✓ | Anthropic |
 | `anthropic/claude-sonnet-5-5` | $2 | $10 | ✓ | Anthropic |
@@ -143,40 +148,40 @@ Google routes Gemini 4 Argon requests to Gemini 4 Carbon from December 15, 2026,
 
 | Context (tokens) | Models |
 |------------------|--------|
-| 1,050,000 | `openai/gpt-6.3-astra`, `openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna` |
-| 1,048,576 | `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-3.8-flash`, `google/gemini-3.5-flash-lite`, `deepseek/deepseek-flash`, `deepseek/deepseek-v4-pro`, `moonshot/kimi-k3.1-pro`, `moonshot/kimi-k3.1-pro-highspeed`, `meta/muse-wonder-1.0`, `meta/muse-ember-1.1`, `meta/muse-spark-1.3` |
-| 1,000,000 | `anthropic/claude-fable-5-2`, `anthropic/claude-fable-5-1`, `anthropic/claude-mythos-5-2`, `anthropic/claude-mythos-5-1`, `anthropic/claude-opus-5-6`, `anthropic/claude-sonnet-5-6`, `anthropic/claude-opus-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `glm/glm-5.4`, `glm/glm-5.3`, `glm/glm-5.3-flash`, `glm/glm-5.3-flashx`, `dashscope/qwen4-max`, `dashscope/qwen4-35b-a3b`, `dashscope/qwen3.8-omni-flash`, `dashscope/qwen3.8-flash`, `dashscope/qwen3.7-plus`, `minimax/MiniMax-M4`, `minimax/MiniMax-M3.1-Flash` |
+| 1,050,000 | `openai/gpt-6.3-astra`, `openai/gpt-6.2-astra`, `openai/gpt-6.2-sol`, `openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
+| 1,048,576 | `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-3.8-flash`, `google/gemini-3.5-flash-lite`, `google/gemini-3.1-pro-preview`, `deepseek/deepseek-flash`, `deepseek/deepseek-v4-pro`, `moonshot/kimi-k3.1-pro`, `moonshot/kimi-k3.1-pro-highspeed`, `moonshot/kimi-k3`, `meta/muse-wonder-1.0`, `meta/muse-ember-1.1`, `meta/muse-ember-1.0`, `meta/muse-spark-1.3` |
+| 1,000,000 | `anthropic/claude-fable-5-2`, `anthropic/claude-fable-5-1`, `anthropic/claude-mythos-5-2`, `anthropic/claude-mythos-5-1`, `anthropic/claude-opus-5-6`, `anthropic/claude-sonnet-5-6`, `anthropic/claude-opus-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `glm/glm-5.4`, `glm/glm-5.3`, `glm/glm-5.3-flash`, `glm/glm-5.3-flashx`, `dashscope/qwen4-max`, `dashscope/qwen4-35b-a3b`, `dashscope/qwen3.8-omni-flash`, `dashscope/qwen3.8-max`, `dashscope/qwen3.8-flash`, `dashscope/qwen3.7-plus`, `minimax/MiniMax-M4`, `minimax/MiniMax-M3.1-Flash`, `minimax/MiniMax-M3` |
 | 500,000 | `xai/grok-4.7` |
 
 ### Capabilities
 
-Of the 40 current models:
+Of the 45 current models:
 
 | Capability | Count | Examples |
 |------------|-------|----------|
-| Reasoning | 40 | `anthropic/claude-opus-5-6`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
-| Prompt caching | 40 | `anthropic/claude-opus-5-6`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
-| Vision | 38 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `google/gemini-4-carbon` |
-| Effort levels | 38 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3.1-pro` |
-| Code execution | 20 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
-| Thinking can be turned off | 11 | `anthropic/claude-haiku-5-5`, `openai/gpt-6-luna`, `deepseek/deepseek-flash`, `dashscope/qwen4-max` |
-| Web search | 21 | `anthropic/claude-opus-5-6`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
-| Fast tier + pro mode | 3 | `openai/gpt-6.1-sol`, `openai/gpt-6.2-sol`, `openai/gpt-6-luna` |
+| Reasoning | 45 | `anthropic/claude-opus-5-6`, `openai/gpt-6.1-sol`, `deepseek/deepseek-flash`, `xai/grok-4.7` |
+| Prompt caching | 45 | `anthropic/claude-opus-5-6`, `google/gemini-4-carbon`, `deepseek/deepseek-flash`, `glm/glm-5.3` |
+| Vision | 43 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `google/gemini-3.1-pro-preview` |
+| Effort levels | 43 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `glm/glm-5.3`, `moonshot/kimi-k3` |
+| Code execution | 22 | `anthropic/claude-sonnet-5-6`, `openai/gpt-6.1-sol`, `google/gemini-3.8-flash` |
+| Thinking can be turned off | 13 | `anthropic/claude-haiku-5-5`, `openai/gpt-6-luna`, `deepseek/deepseek-flash`, `dashscope/qwen3.8-max` |
+| Web search | 23 | `anthropic/claude-opus-5-6`, `openai/gpt-6.1-sol`, `meta/muse-wonder-1.0` |
+| Fast tier + pro mode | 4 | `openai/gpt-6.1-sol`, `openai/gpt-6.2-sol`, `openai/gpt-6-luna`, `openai/gpt-5.6-terra` |
 
 ### Providers
 
 | Provider | Models | Current | Highlights |
 |----------|--------|---------|------------|
-| **OpenAI** | 47 | 6 | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna; fast tier and pro mode; Codex subscription windows |
+| **OpenAI** | 47 | 7 | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.6 Terra; fast tier and pro mode; Codex subscription windows |
 | **Anthropic** | 30 | 9 | Fable 5.2, Fable 5.1, Mythos 5.2, Mythos 5.1, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5, 1M context, 97.5% cache savings on Fable/Mythos 5.2 and Fable/Mythos 5.1, PDF support |
 | **GLM** | 17 | 4 | GLM-5.4 with vision and 1M context, GLM-5.3 / Flash / FlashX |
-| **Google** | 18 | 5 | Gemini 4 Carbon, Neon and Hydrogen, 3.8 Flash, 3.5 Flash-Lite, 1M context, audio input |
-| **Moonshot** | 15 | 3 | Kimi K3.1 Pro and K3.1 Pro Highspeed (1M context), Kimi Code subscription |
+| **Google** | 18 | 6 | Gemini 4 Carbon, Neon and Hydrogen, 3.8 Flash, 3.1 Pro, 1M context, audio input |
+| **Moonshot** | 15 | 3 | Kimi K3.1 Pro, K3.1 Pro Highspeed, and K3 (1M context), Kimi Code subscription |
 | **xAI** | 12 | 1 | Grok 4.7 (500K context), effort levels, vision |
-| **MiniMax** | 10 | 2 | M4 and M3.1 Flash (1M context, configurable effort) |
+| **MiniMax** | 10 | 3 | M4 and M3.1 Flash (1M context, configurable effort), M3 (1M context, can turn thinking off, long-context rates above 512K) |
 | **DeepSeek** | 6 | 2 | V4.1 Flash 1214 (vision, $0.15/1M off-peak), V4 Pro (server-side web search), three effort levels |
-| **DashScope** | 9 | 5 | Qwen4 Max and 35B A3B, Qwen3.8 Flash / Omni Flash, Qwen3.7 Plus, 1M context |
-| **Meta** | 6 | 3 | Muse Wonder 1.0 (preview), Muse Ember 1.1, Muse Spark 1.3, 1M context, agentic + multimodal |
+| **DashScope** | 9 | 6 | Qwen4 Max and 35B A3B, Qwen3.8 Max / Flash / Omni Flash, Qwen3.7 Plus, 1M context |
+| **Meta** | 6 | 4 | Muse Wonder 1.0 (preview), Muse Ember 1.1 and 1.0, Muse Spark 1.3, 1M context, agentic + multimodal |
 | **OpenRouter** | 2 | 0 | Llama 405B, QVQ-72B (retired) |
 | **Copilot** | 0 | 0 | A route, not a model source: provider entries carry `copilotFullName`; 33 documented names and 15 exact model identifiers |
 

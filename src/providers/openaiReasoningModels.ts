@@ -637,7 +637,6 @@ export const OPENAI_REASONING_MODELS: readonly ModelEntry[] = [
     source: { url: 'https://developers.openai.com/api/docs/models/gpt-5.6-terra', verified: '2026-09-30' },
     openRouterOnly: false,
     codexSubscription: { contextWindow: 272000 },
-    deprecated: true,
   },
   {
     label: 'GPT-5.6 Luna',

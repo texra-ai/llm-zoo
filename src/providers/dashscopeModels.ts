@@ -130,12 +130,16 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
       // Implicit-cache input $0.25 / 1M vs $2 / 1M input.
       cacheDiscountFactor: 0.25 / 2,
     },
-    // Hybrid thinking, on by default: enable_thinking: false turns it off;
-    // thinking_budget caps its length. No effort parameter.
-    reasoning: { efforts: [], off: [], budget: true },
-    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/deep-thinking', verified: '2026-09-30' },
+    // `reasoning.effort` takes none, low, medium and xhigh (the default); high
+    // and max map to xhigh.
+    reasoning: {
+      efforts: [ReasoningEffort.LOW, ReasoningEffort.MEDIUM, ReasoningEffort.XHIGH],
+      off: [],
+      budget: true,
+      providerDefault: ReasoningEffort.XHIGH,
+    },
+    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-responses', verified: '2026-12-21' },
     openRouterOnly: false,
-    deprecated: true,
   },
   // qwen3.7-plus (= qwen3.7-plus-2026-05-26): image/video input.
   // 1,000,000-token context, 131,072 max output. Prices are the <=256K-input
@@ -190,10 +194,15 @@ export const DASHSCOPE_MODELS: readonly ModelEntry[] = [
       // Implicit-cache input $0.016 / 1M vs $0.15 / 1M input.
       cacheDiscountFactor: 0.016 / 0.15,
     },
-    // Hybrid thinking, on by default: enable_thinking: false turns it off;
-    // thinking_budget caps its length. No effort parameter.
-    reasoning: { efforts: [], off: [], budget: true },
-    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/deep-thinking', verified: '2026-09-30' },
+    // `reasoning.effort` takes none, low, medium and xhigh (the default); high
+    // and max map to xhigh.
+    reasoning: {
+      efforts: [ReasoningEffort.LOW, ReasoningEffort.MEDIUM, ReasoningEffort.XHIGH],
+      off: [],
+      budget: true,
+      providerDefault: ReasoningEffort.XHIGH,
+    },
+    source: { url: 'https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-responses', verified: '2026-12-21' },
     openRouterOnly: false,
   },
   {

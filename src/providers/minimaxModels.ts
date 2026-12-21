@@ -128,7 +128,6 @@ export const MINIMAX_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: [], off: [] },
     source: { url: 'https://platform.minimax.io/docs/guides/text-generation', verified: '2026-11-19' },
     openRouterOnly: false,
-    deprecated: true,
   },
   {
     label: 'MiniMax M2.7',

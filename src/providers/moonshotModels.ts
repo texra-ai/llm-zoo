@@ -342,7 +342,6 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: KIMI_EFFORTS, providerDefault: ReasoningEffort.MAX },
     source: { url: 'https://platform.kimi.ai/docs/guide/use-reasoning-effort', verified: '2026-09-30' },
     openRouterOnly: false,
-    deprecated: true,
   },
   // ==========================================================================
   // Kimi Code (Moonshot coding-subscription plan) — served ONLY by the managed
@@ -375,6 +374,7 @@ export const MOONSHOT_MODELS: readonly ModelEntry[] = [
     reasoning: { efforts: KIMI_EFFORTS, off: [], providerDefault: ReasoningEffort.MAX },
     source: { url: KIMI_CODE_MODELS_URL, verified: '2026-10-25' },
     openRouterOnly: false,
+    deprecated: true,
   },
   // kimi-for-coding-highspeed: Allegretto+ only; K2.7 Code at 5-6x output
   // speed. Thinking is always on, with no effort control.
